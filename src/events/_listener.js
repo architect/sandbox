@@ -43,7 +43,7 @@ module.exports = function eventBusListener (params, req, res) {
       message.lambda = get.events(message.name)
     }
     // Who knows
-    else end(message.name)
+    else return end(message.name)
 
     let { arcType, name, lambda, payload } = message
     update.status(`@${arcType} ${name} received event`)
