@@ -81,13 +81,13 @@ test('Test runtime invocations', t => {
     t.deepEqual(result, event, 'nodejs20.x received event')
   })
 
-  lambda = get.http('get /nodejs18.x')
+  lambda = get.http('get /nodejs24.x')
   invoke({ lambda, ...params }, (err, result) => {
     if (err) t.end(err)
     let { options, timeout } = execPassedParams
-    t.equals(options.cwd, lambda.src, 'nodejs18.x passed correct path')
-    t.equals(timeout, 12000, 'nodejs18.x ran with correct timeout')
-    t.deepEqual(result, event, 'nodejs18.x received event')
+    t.equals(options.cwd, lambda.src, 'nodejs24.x passed correct path')
+    t.equals(timeout, 12000, 'nodejs24.x ran with correct timeout')
+    t.deepEqual(result, event, 'nodejs24.x received event')
   })
 
   lambda = get.http('get /python3.13')
@@ -99,13 +99,13 @@ test('Test runtime invocations', t => {
     t.deepEqual(result, event, 'python3.13 received event')
   })
 
-  lambda = get.http('get /python3.9')
+  lambda = get.http('get /python3.14')
   invoke({ lambda, ...params }, (err, result) => {
     if (err) t.end(err)
     let { options, timeout } = execPassedParams
-    t.equals(options.cwd, lambda.src, 'python3.9 passed correct path')
-    t.equals(timeout, 3000, 'python3.9 ran with correct timeout')
-    t.deepEqual(result, event, 'python3.9 received event')
+    t.equals(options.cwd, lambda.src, 'python3.14 passed correct path')
+    t.equals(timeout, 3000, 'python3.14 ran with correct timeout')
+    t.deepEqual(result, event, 'python3.14 received event')
   })
 
   lambda = get.http('get /ruby3.2')

@@ -37,16 +37,16 @@ test('Project global runtime config', async t => {
   t.ok(result[1].includes('aliased to node'), 'Reported issue with alias')
 
   // Minor
-  rawArc = basic + '\n@aws\nruntime nodejs18.x'
+  rawArc = basic + '\n@aws\nruntime nodejs24.x'
   inventory = await _inventory({ rawArc })
-  localRuntimes = { node: '18.1.0' }
+  localRuntimes = { node: '24.1.0' }
   result = versionCheck({ cwd, inventory, localRuntimes })
   t.notOk(result, 'Compatible runtime configuration did not return any issues')
 
   // Major
-  rawArc = basic + '\n@aws\nruntime nodejs18.x'
+  rawArc = basic + '\n@aws\nruntime nodejs24.x'
   inventory = await _inventory({ rawArc })
-  localRuntimes = { node: '16.0.0' }
+  localRuntimes = { node: '22.0.0' }
   result = versionCheck({ cwd, inventory, localRuntimes })
   console.log(result[1])
   t.ok(result[1].includes('Project global runtime'), 'Reported issue with project global runtime')
@@ -114,25 +114,25 @@ test('Per-Lambda runtime config', async t => {
   t.notOk(result, 'Control: no runtime configuration did not return any issues')
 
   inventory = await _inventory({ rawArc })
-  inventory.inv.http[0].config.runtime = 'nodejs18.x'
-  localRuntimes = { node: '20.0.0' }
+  inventory.inv.http[0].config.runtime = 'nodejs24.x'
+  localRuntimes = { node: '26.0.0' }
   result = versionCheck({ cwd, inventory, localRuntimes })
   t.notOk(result, 'Control: compatible runtime configuration did not return any issues')
 
   // Minor
   inventory = await _inventory({ rawArc })
-  inventory.inv.http[0].config.runtime = 'nodejs18.x'
-  localRuntimes = { node: '18.1.0' }
+  inventory.inv.http[0].config.runtime = 'nodejs24.x'
+  localRuntimes = { node: '24.1.0' }
   result = versionCheck({ cwd, inventory, localRuntimes })
   t.notOk(result, 'Compatible runtime configuration did not return any issues')
 
   // Major
   inventory = await _inventory({ rawArc })
-  inventory.inv.http[0].config.runtime = 'nodejs18.x'
-  localRuntimes = { node: '16.0.0' }
+  inventory.inv.http[0].config.runtime = 'nodejs24.x'
+  localRuntimes = { node: '22.0.0' }
   result = versionCheck({ cwd, inventory, localRuntimes })
   console.log(result[1])
-  t.ok(result[1].includes('nodejs18.x'), 'Reported issue with Lambda runtime')
+  t.ok(result[1].includes('nodejs24.x'), 'Reported issue with Lambda runtime')
 
   // Minor
   inventory = await _inventory({ rawArc })

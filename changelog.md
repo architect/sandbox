@@ -1,9 +1,21 @@
 # Architect Sandbox changelog
 
 ---
+
+## [8.0.1] 2026-12-20
+
+### Fixed
+
+- Patched pretty unrealistic arbitrary code execution scenario maybe? Thanks @joaomhmpereira
+
+---
+
 ## [8.0.0] 2025-09-24
 
-- Updated deps and node > 20
+### Changes
+
+- Breaking change: removed support for Node.js 20.x (now EOL, and no longer available in AWS Lambda)
+- Updated deps
 
 ---
 

@@ -260,9 +260,9 @@ function runTests (runType, t) {
       }
     })
   })
-  t.test(`${mode} get /python3.9`, t => {
+  t.test(`${mode} get /python3.14`, t => {
     t.plan(17)
-    let path = '/python3.9'
+    let path = '/python3.14'
     tiny.get({
       url: url + path,
     }, function _got (err, result) {
@@ -270,7 +270,7 @@ function runTests (runType, t) {
       else if (err) t.end(err)
       else {
         checkResult(t, result.body, {
-          message: 'Hello from get /python3.9 (running python3.9)',
+          message: 'Hello from get /python3.14 (running python3.14)',
           resource: path,
           path,
           httpMethod: 'GET',
@@ -283,7 +283,7 @@ function runTests (runType, t) {
           isBase64Encoded: false,
           context: {
             aws_request_id: true, // Just check for presence
-            function_name: 'sandbox-get-python3_9',
+            function_name: 'sandbox-get-python3_14',
             function_version: '$LATEST',
             invoked_function_arn: 'sandbox',
             memory_limit_in_mb: 1152,

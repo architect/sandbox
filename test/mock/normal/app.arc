@@ -18,8 +18,8 @@ get     /nodejs24.x
 get     /nodejs22.x
 get     /nodejs20.x
 get     /node-esm
+get     /python3.14
 get     /python3.13
-get     /python3.9
 get     /ruby3.2
 get     /deno
 # Path

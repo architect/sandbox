@@ -294,9 +294,9 @@ function runTests (runType, t) {
     })
   })
 
-  t.test(`${mode} get /python3.9`, t => {
+  t.test(`${mode} get /python3.14`, t => {
     t.plan(16)
-    let rawPath = '/python3.9'
+    let rawPath = '/python3.14'
     tiny.get({
       url: url + rawPath,
     }, function _got (err, result) {
@@ -304,8 +304,8 @@ function runTests (runType, t) {
       else if (err) t.end(err)
       else {
         checkResult(t, result.body, {
-          message: 'Hello from get /python3.9 (running python3.9)',
-          routeKey: 'GET /python3.9',
+          message: 'Hello from get /python3.14 (running python3.14)',
+          routeKey: 'GET /python3.14',
           rawPath,
           pathParameters: undefined,
           cookies: undefined,
@@ -316,7 +316,7 @@ function runTests (runType, t) {
           body: undefined,
           context: {
             aws_request_id: true, // Just check for presence
-            function_name: 'sandbox-get-python3_9',
+            function_name: 'sandbox-get-python3_14',
             function_version: '$LATEST',
             invoked_function_arn: 'sandbox',
             memory_limit_in_mb: 1152,
