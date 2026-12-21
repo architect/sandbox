@@ -1,4 +1,4 @@
-import json, os, traceback
+import json, os, sys, traceback
 from importlib import util
 from urllib.request import urlopen, Request
 
@@ -26,7 +26,10 @@ try:
     handler_method = config['handlerMethod']
     module_dir, module_file = os.path.split(handler_file)
     spec = util.spec_from_file_location(module_file, handler_file)
-    module = spec.loader.load_module()
+    # spec.loader.load_module() was removed in newer Pythons; this is the documented replacement
+    module = util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
     handler = getattr(module, handler_method)
     result = handler(event, context)
     data = json.dumps(result).encode('utf-8')
